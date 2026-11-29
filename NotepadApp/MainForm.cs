@@ -12,6 +12,7 @@ public class MainForm : Form
     private Not? _seciliNot;              // null => yeni not yazılıyor
     private bool _degisiklikVar;          // kaydedilmemiş düzenleme var mı
     private bool _listeGuncelleniyor;     // ListBox doldurulurken olayları yok saymak için
+    private bool _alanlarDolduruluyor;    // alanlar kodla doldurulurken değişiklik sayma
 
     // --- Kontroller ---
     private readonly TextBox txtAra = new() { Dock = DockStyle.Top, PlaceholderText = "Ara (başlık / içerik / kategori)..." };
@@ -66,7 +67,11 @@ public class MainForm : Form
         durum.Items.Add(lblDurum);
 
         // Sol: arama + liste
-        var split = new SplitContainer { Dock = DockStyle.Fill, SplitterDistance = 320, FixedPanel = FixedPanel.Panel1 };
+        var split = new SplitContainer
+        {
+            Dock = DockStyle.Fill,
+            Size = new Size(1000, 540),   // SplitterDistance'tan önce boyut verilmeli, yoksa hata fırlatabilir
+            SplitterDistance = 320, FixedPanel = FixedPanel.Panel1 };
         split.Panel1.Padding = new Padding(8);
         split.Panel1.Controls.Add(lstNotlar);
         split.Panel1.Controls.Add(txtAra);
@@ -174,6 +179,7 @@ public class MainForm : Form
             return;
         }
         NotuGoster(secilen);
+        SeciliyiListedeGoster(); // kaydetme listeyi yenilediyse seçimi tekrar doğru nota getir
     }
 
     // ------------------------------------------------------------------
@@ -325,10 +331,12 @@ public class MainForm : Form
 
     private void AlanlariDoldur(string baslik, string icerik, string kategori)
     {
+        _alanlarDolduruluyor = true; // programatik doldurma değişiklik sayılmaz
         txtBaslik.Text = baslik;
         rtbIcerik.Text = icerik;
         cmbKategori.Text = kategori;
-        _degisiklikVar = false; // programatik doldurma değişiklik sayılmaz
+        _alanlarDolduruluyor = false;
+        _degisiklikVar = false;
     }
 
     private void ListeyiYenile()
@@ -359,11 +367,11 @@ public class MainForm : Form
             .Distinct(StringComparer.CurrentCultureIgnoreCase)
             .OrderBy(k => k)
             .ToArray();
+        _alanlarDolduruluyor = true;
         cmbKategori.Items.Clear();
         cmbKategori.Items.AddRange(kategoriler);
-        bool onceki = _degisiklikVar;
         cmbKategori.Text = mevcut;
-        _degisiklikVar = onceki;
+        _alanlarDolduruluyor = false;
     }
 
     private void TarihEtiketiniGuncelle()
@@ -375,6 +383,7 @@ public class MainForm : Form
 
     private void DegisiklikIsaretle()
     {
+        if (_alanlarDolduruluyor) return;
         _degisiklikVar = true;
         Durum("Kaydedilmemiş değişiklik var (Ctrl+S ile kaydet).");
     }
