@@ -38,7 +38,7 @@ YMH219-NotepadApp/
 
 1. Depoyu klonlayın:
    ```bash
-   git clone https://github.com/KULLANICI_ADINIZ/YMH219-NotepadApp.git
+   git clone https://github.com/250541076-spec/YMH219-NotepadApp.git
    ```
 2. `YMH219-NotepadApp.sln` dosyasını **Visual Studio 2022** ile açın
    (".NET masaüstü geliştirme" iş yükü kurulu olmalı).
