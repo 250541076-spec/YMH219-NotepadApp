@@ -76,7 +76,12 @@ dotnet run --project NotepadApp
 
 ## Ekran Görüntüleri
 
+**Ana ekran:** notlar listesi ve düzenleme alanı
+
 ![Ana ekran](docs/screenshots/ana-ekran.png)
+
+**.txt dışa aktarma:** Market notunun dışa aktarılmış hâli
+
 ![Dışa aktarma](docs/screenshots/disa-aktar.png)
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
