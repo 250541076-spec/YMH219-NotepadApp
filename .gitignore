@@ -1,0 +1,15 @@
+# Visual Studio / .NET derleme klasörleri
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+# macOS / IDE
+.DS_Store
+.idea/
+.vscode/
