@@ -7,8 +7,8 @@ Notlar JSON dosyasına serileştirilerek kaydedilir; uygulama kapatılıp açıl
 
 ## Öğrenci
 
-- **Ad Soyad:** _ADINIZ SOYADINIZ_
-- **Öğrenci No:** _NUMARANIZ_
+- **Ad Soyad:** Sabiha Nur Çay
+- **Öğrenci No:** 250541076
 
 ## Kullanılan Teknolojiler
 
